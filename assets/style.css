@@ -1,0 +1,256 @@
+/* apps.farbhaus.pt: the FARBHAUS family look.
+   Every value below the :root block is a token. The tokens are copied from Farbstrom's
+   www/shared/tokens.css (github.com/farbhaus/Farbstrom), the source of truth for Farbstrom,
+   Farbcode and Farbplay, under the same names. Copy a new one from there; don't invent it here.
+   Buttons, badges and cards follow Farbstrom's components.css. */
+
+:root {
+    --bg:       #171717;
+    --surface:  #1d1d1d;
+    --surface2: #1c1c1c;
+    --border:   #2a2a2a;
+    --faint:    #444444;
+    --dim:      #8b8b8b;
+    --text:     #dfdfdf;
+    --accent:   #ffbd2e;
+
+    --accent-tint: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    --tint-hover:  color-mix(in srgb, var(--text) 9%, transparent);
+    --text-hover:  color-mix(in srgb, var(--text) 80%, var(--bg));
+    --ring-accent: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+
+    --ff:      system-ui, sans-serif;
+    --ff-mono: ui-monospace, monospace;
+    --fs-2xs: 10px;
+    --fs-xs:  11px;
+    --fs-sm:  12px;
+    --fs-base: 13px;
+    --fs-md:  15px;
+    --fs-lg:  18px;
+    --fs-xl:  20px;
+    --fs-2xl: 28px;
+    --fw-normal: 400;
+    --fw-semi:   600;
+    --fw-bold:   700;
+    --lh-tight: 1.2;
+    --lh-body:  1.5;
+    --ls-label: 0.1em;
+    --ls-btn:   0.03em;
+
+    --sp-1:   4px;
+    --sp-1-5: 6px;
+    --sp-2:   8px;
+    --sp-2-5: 10px;
+    --sp-3:  12px;
+    --sp-4:  16px;
+    --sp-5:  20px;
+    --sp-6:  24px;
+    --sp-8:  32px;
+    --sp-12: 48px;
+
+    --r-inset:   4px;
+    --r-control: 8px;
+    --r-card:   12px;
+
+    --bw-hair:    1px;
+    --bw-control: 1.5px;
+
+    --dur-fast: 150ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    font-family: var(--ff);
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: none; box-shadow: var(--ring-accent); border-radius: var(--r-inset); }
+code { font-family: var(--ff-mono); font-size: var(--fs-sm); }
+
+/* ---- Page frame ---- */
+.top, main, .foot {
+    width: min(960px, 100% - 2 * var(--sp-6));
+    margin: 0 auto;
+}
+
+.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: var(--sp-6); padding-bottom: var(--sp-6);
+}
+.wordmark {
+    font-size: var(--fs-md); font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-label); text-transform: uppercase;
+    text-decoration: none;
+}
+.top nav a, .foot nav a {
+    color: var(--dim); text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+.top nav a:hover, .foot nav a:hover { color: var(--text); }
+
+main { flex: 1; padding-top: var(--sp-12); padding-bottom: var(--sp-12); }
+
+h1 {
+    font-size: var(--fs-2xl); font-weight: var(--fw-semi);
+    line-height: var(--lh-tight); margin-bottom: var(--sp-2);
+}
+.lede { font-size: var(--fs-md); color: var(--dim); margin-bottom: var(--sp-8); }
+
+.apps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+    align-items: start;
+}
+
+/* ---- App card (Farbstrom's panel: surface, hairline border, card radius) ---- */
+.card {
+    background: var(--surface);
+    border: var(--bw-hair) solid var(--border);
+    border-radius: var(--r-card);
+    padding: var(--sp-8);
+    display: flex; flex-direction: column;
+}
+.card-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--sp-4);
+    align-items: center;
+    margin-bottom: var(--sp-5);
+}
+.card-head img { display: block; width: 56px; height: 56px; }
+h2 { font-size: var(--fs-xl); font-weight: var(--fw-semi); line-height: var(--lh-tight); }
+.kind { font-size: var(--fs-sm); color: var(--dim); margin-top: var(--sp-1); }
+
+.badge {
+    align-self: start;
+    padding: var(--sp-1) var(--sp-2);
+    font-size: var(--fs-2xs); font-weight: var(--fw-bold);
+    letter-spacing: var(--ls-label); text-transform: uppercase;
+    border-radius: var(--r-inset);
+    background: var(--accent-tint); color: var(--accent);
+    white-space: nowrap;
+}
+.badge[hidden] { display: none; }
+
+.about { margin-bottom: var(--sp-6); }
+
+/* ---- Downloads ---- */
+.downloads { display: grid; gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.dl { display: grid; gap: var(--sp-2); justify-items: start; }
+
+.btn {
+    display: inline-flex; align-items: center; gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-5);
+    border: var(--bw-control) solid var(--border);
+    border-radius: var(--r-control);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit; font-size: var(--fs-base); font-weight: var(--fw-semi);
+    letter-spacing: var(--ls-btn);
+    text-decoration: none; white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out);
+}
+.btn:hover { background: var(--tint-hover); }
+.btn:focus-visible { border-radius: var(--r-control); }
+.btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn-primary:hover { background: var(--text-hover); border-color: var(--text-hover); }
+.btn svg {
+    width: 16px; height: 16px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+
+.meta { font-size: var(--fs-sm); color: var(--dim); }
+.meta > * + *::before { content: "·"; display: inline-block; margin: 0 0.4em; text-decoration: none; }
+.meta > :empty, .meta > [hidden] { display: none; }
+.meta a { color: var(--dim); text-decoration: underline; text-underline-offset: 2px; }
+.meta a:hover { color: var(--text); }
+
+/* ---- Install steps ---- */
+details { border-top: var(--bw-hair) solid var(--border); padding-top: var(--sp-4); }
+summary {
+    cursor: pointer; list-style: none;
+    font-size: var(--fs-xs); font-weight: var(--fw-semi);
+    letter-spacing: var(--ls-label); text-transform: uppercase;
+    color: var(--dim);
+    display: inline-flex; align-items: center; gap: var(--sp-1-5);
+    transition: color var(--dur-fast) var(--ease-out);
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+    content: ""; width: 6px; height: 6px;
+    border-right: var(--bw-control) solid currentColor;
+    border-bottom: var(--bw-control) solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+details[open] summary::before { transform: rotate(45deg); }
+summary:hover { color: var(--text); }
+
+details h3 {
+    font-size: var(--fs-base); font-weight: var(--fw-semi);
+    margin: var(--sp-4) 0 var(--sp-1);
+}
+details ol { padding-left: var(--sp-5); color: var(--dim); margin-top: var(--sp-3); }
+details h3 + ol { margin-top: 0; }
+details li + li { margin-top: var(--sp-1); }
+details strong { color: var(--text); font-weight: var(--fw-semi); }
+details pre {
+    margin-top: var(--sp-2);
+    padding: var(--sp-2-5) var(--sp-3);
+    background: var(--bg);
+    border: var(--bw-hair) solid var(--border);
+    border-radius: var(--r-control);
+    color: var(--text);
+    overflow-x: auto;
+}
+.note { color: var(--dim); margin-top: var(--sp-4); }
+
+.released { font-size: var(--fs-sm); color: var(--dim); margin-top: var(--sp-5); }
+.released:empty { display: none; }
+.released a { color: var(--dim); }
+.released a:hover { color: var(--text); }
+
+.status { margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--dim); }
+.status a { color: var(--text); }
+
+/* ---- Footer ---- */
+.foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3) var(--sp-6);
+    padding-top: var(--sp-6); padding-bottom: var(--sp-8);
+    border-top: var(--bw-hair) solid var(--border);
+    font-size: var(--fs-sm); color: var(--dim);
+}
+.foot nav { display: flex; gap: var(--sp-5); }
+
+/* Mobile: Farbstrom's shared 700px breakpoint. */
+@media (max-width: 700px) {
+    .top, main, .foot { width: calc(100% - 2 * var(--sp-4)); }
+    main { padding-top: var(--sp-8); }
+    .apps { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+    .card { padding: var(--sp-6); }
+    .btn { width: 100%; justify-content: center; }
+    .dl { justify-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
