@@ -19,7 +19,7 @@ Requires **macOS 14 Sonoma or later** on a Mac with **Apple Silicon** (M1 or new
 
 ### Install
 
-1. Click the download link above. Your Mac unzips it into your Downloads folder.
+1. Click the download link above, then open the downloaded zip if your browser didn't unzip it.
 2. Drag **Farbplay** into your **Applications** folder.
 3. Open it and paste the room link you were given.
 
