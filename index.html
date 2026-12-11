@@ -75,6 +75,10 @@
           <li>Install the package. Farbcode puts everything it needs under <code>/opt/farbcode</code>:
             <pre><code>sudo dnf install ./farbcode-*.el9.x86_64.rpm</code></pre></li>
         </ol>
+        <h3>Updates</h3>
+        <p>Farbcode keeps itself up to date. On a Mac it checks once a day and installs a new version
+          when you quit it. On Linux the package adds Farbcode's repository, so <code>dnf upgrade</code>
+          finds new versions, and a daily timer installs them while Farbcode isn't running.</p>
         <p class="note">DeckLink capture needs <strong>Blackmagic Desktop Video</strong> installed, on
           either platform. Without it, Farbcode can only stream a file.</p>
       </details>
