@@ -1,22 +1,34 @@
-# FARBHAUS releases
+# FARBHAUS apps
 
-Downloads of the FARBHAUS apps. This repository holds only release builds and their update
-feeds; the source code is not public.
+Download the FARBHAUS apps for remote color review here.
+
+---
 
 ## Farbplay
 
-HDR reference viewer for Farbström rooms. macOS 14+, Apple Silicon.
+**Watch a remote grading session in true HDR on your Mac.** Open the room link your colorist sent
+you, enter your name, and the picture plays in HDR10 or HLG with sub-second latency. It's accurate
+enough for Apple's Reference Mode. With a Blackmagic DeckLink or UltraStudio connected, Farbplay
+can also feed a reference monitor over SDI or HDMI.
 
-Download `Farbplay-macos-arm64.zip` from the newest
-[`farbplay-v…` release](https://github.com/farbhaus/releases/releases?q=farbplay&expanded=true),
-unzip it and move Farbplay to Applications. The app is signed and notarized by Apple, and keeps
-itself up to date from then on (Farbplay ▸ Check for Updates…).
+<!-- farbplay:download:start -->
+**The first Farbplay download will appear here shortly.**
+<!-- farbplay:download:end -->
+
+Requires **macOS 14 Sonoma or later** on a Mac with **Apple Silicon** (M1 or newer). Free to use.
+
+### Install
+
+1. Click the download link above. Your Mac unzips it into your Downloads folder.
+2. Drag **Farbplay** into your **Applications** folder.
+3. Open it and paste the room link you were given.
+
+Farbplay is signed and checked by Apple, so it opens like any other app. It updates itself: new
+versions download in the background and install the next time you quit. To check now, choose
+**Farbplay ▸ Check for Updates…**.
+
+---
 
 ## Farbcode
 
 Coming soon.
-
----
-
-`farbplay/appcast.xml` is the update feed the installed app checks. Every update is signed, and
-the app refuses any that isn't.
