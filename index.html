@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARBHAUS Apps</title>
+<meta name="description" content="Download Farbplay and the other FARBHAUS apps for remote colour review.">
+<link rel="icon" href="farbplay/icon.png">
+<style>
+  :root {
+    --bg: #0C0C0D; --fg: #F0EDE8; --muted: #8A8882; --border: #2A2928; --card: #151514;
+    --studio: #C8A96E;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    margin: 0; font: 16px/1.55 "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  header { padding: 40px 0 96px; display: flex; justify-content: space-between; align-items: baseline; }
+  .mark { font-weight: 700; letter-spacing: .28em; font-size: 14px; text-decoration: none; }
+  .mark span { color: var(--studio); }
+  header nav a { color: var(--muted); font-size: 14px; text-decoration: none; }
+  header nav a:hover { color: var(--fg); }
+
+  h1 {
+    font-size: clamp(44px, 7vw, 88px); line-height: .95; letter-spacing: -.03em; font-weight: 700;
+    margin: 0 0 20px; max-width: 9ch;
+  }
+  .lede { color: var(--muted); max-width: 42ch; margin: 0 0 96px; font-size: 18px; }
+
+  .app {
+    display: grid; grid-template-columns: 5fr 7fr; gap: 48px;
+    border-top: 1px solid var(--border); padding: 56px 0 72px;
+  }
+  .app-id { display: flex; gap: 20px; align-items: flex-start; }
+  .app-id img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  .app-id .ph {
+    width: 72px; height: 72px; border-radius: 16px; flex: none; border: 1px solid var(--border);
+    display: grid; place-items: center; font-weight: 700; font-size: 32px; color: var(--accent);
+  }
+  .app h2 { margin: 4px 0 4px; font-size: 32px; letter-spacing: -.02em; }
+  .app .kind { color: var(--muted); font-size: 14px; margin: 0; }
+  .app .about { margin: 0 0 28px; font-size: 18px; max-width: 52ch; }
+
+  .dl {
+    display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px 16px 20px;
+    background: var(--accent); color: #0C0C0D; text-decoration: none; font-weight: 700;
+    border-radius: 10px; font-size: 17px;
+  }
+  .dl:hover { filter: brightness(1.08); }
+  .dl svg { width: 20px; height: 20px; }
+  .facts { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  .facts a { color: var(--muted); }
+  .soon {
+    display: inline-block; padding: 14px 20px; border: 1px solid var(--border); border-radius: 10px;
+    color: var(--muted);
+  }
+
+  .notes { margin-top: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+  .notes h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .notes ul { margin: 0; padding-left: 20px; }
+  .notes li, .notes p { margin: 4px 0; }
+
+  .install { margin-top: 32px; color: var(--muted); font-size: 15px; }
+  .install ol { margin: 8px 0 0; padding-left: 20px; }
+  .install strong { color: var(--fg); font-weight: 600; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0 56px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 760px) {
+    header { padding-bottom: 56px; }
+    .lede { margin-bottom: 56px; }
+    .app { grid-template-columns: 1fr; gap: 24px; padding: 40px 0 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="https://farbhaus.pt">FARB<span>HAUS</span></a>
+    <nav><a href="https://farbhaus.pt">farbhaus.pt</a></nav>
+  </header>
+
+  <h1>Apps</h1>
+  <p class="lede">Tools for remote colour review: see the grade as it was meant to be seen, wherever you are.</p>
+
+  <main id="apps"></main>
+
+  <noscript>
+    <p>Downloads are listed on <a href="https://github.com/farbhaus/releases/releases">GitHub</a>.</p>
+  </noscript>
+
+  <footer>© FARBHAUS · Every download is signed and notarized by Apple, and the apps update themselves.</footer>
+</div>
+
+<!--
+  Each app's CI commits <id>/appcast.xml (its Sparkle update feed) to this repo; the page reads the
+  newest item from it. Adding an app = adding an entry here. Nothing on the page is generated.
+-->
+<script>
+const APPS = [
+  {
+    id: "farbplay", name: "Farbplay", accent: "#ffbd2e", icon: "farbplay/icon.png",
+    kind: "Viewer · macOS",
+    about: "Watch a remote grading session in true HDR on your Mac. Open the room link your colourist " +
+      "sent you, enter your name, and the picture plays in HDR10 or HLG with sub-second latency, " +
+      "accurate enough for Apple's Reference Mode. With a Blackmagic DeckLink or UltraStudio " +
+      "connected, it can also feed a reference monitor over SDI or HDMI.",
+    platform: "Apple Silicon Mac",
+    install: ["Open the downloaded zip if your browser didn't unzip it.",
+              "Drag <strong>Farbplay</strong> into your <strong>Applications</strong> folder.",
+              "Open it and paste the room link you were given."],
+  },
+  {
+    id: "farbcode", name: "Farbcode", accent: "#ffbd2e",
+    kind: "Sender · macOS",
+    about: "Send the picture from your grading suite to a Farbström room in HDR: capture from a " +
+      "Blackmagic DeckLink, encode, and stream it to your clients.",
+  },
+];
+
+const SPARKLE = "http://www.andymatuschak.org/xml-namespaces/sparkle";
+const macOSNames = { 13: "Ventura", 14: "Sonoma", 15: "Sequoia" };
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "html") node.innerHTML = v; else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c != null) node.append(c);
+  return node;
+}
+
+async function latest(app) {
+  try {
+    const res = await fetch(`${app.id}/appcast.xml`, { cache: "no-cache" });
+    if (!res.ok) return null;
+    const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+    const items = [...xml.getElementsByTagName("item")];
+    const build = i => Number(i.getElementsByTagNameNS(SPARKLE, "version")[0]?.textContent || 0);
+    const item = items.sort((a, b) => build(b) - build(a))[0];
+    if (!item) return null;
+    const get = name => item.getElementsByTagNameNS(SPARKLE, name)[0]?.textContent?.trim();
+    const enc = item.getElementsByTagName("enclosure")[0];
+    return {
+      version: get("shortVersionString"),
+      minOS: get("minimumSystemVersion"),
+      notesURL: get("fullReleaseNotesLink"),
+      date: new Date(item.getElementsByTagName("pubDate")[0]?.textContent),
+      url: enc.getAttribute("url"),
+      bytes: Number(enc.getAttribute("length")),
+      notes: item.getElementsByTagName("description")[0]?.textContent || "",
+    };
+  } catch { return null; }
+}
+
+// The feed's notes are HTML we wrote, but keep only list items and paragraphs, as plain text.
+function notesList(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const lis = [...doc.querySelectorAll("li")].map(li => el("li", {}, li.textContent));
+  const ps = [...doc.querySelectorAll("p")].map(p => el("p", {}, p.textContent));
+  if (!lis.length && !ps.length) return null;
+  return el("div", { class: "notes" }, el("h3", {}, "What's new"), ...ps, lis.length ? el("ul", {}, ...lis) : null);
+}
+
+const arrow = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+  'stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v11M5 9.5l5 5 5-5M4 17h12"/></svg>';
+
+async function render(app) {
+  const rel = await latest(app);
+  const icon = app.icon ? el("img", { src: app.icon, alt: "" }) : el("div", { class: "ph" }, app.name[0]);
+  const side = el("div", { class: "app-id" }, icon,
+    el("div", {}, el("h2", {}, app.name), el("p", { class: "kind" }, app.kind)));
+  const body = el("div", {}, el("p", { class: "about" }, app.about));
+
+  if (rel) {
+    const major = parseInt(rel.minOS, 10);
+    const os = `macOS ${major}${macOSNames[major] ? " " + macOSNames[major] : ""} or later`;
+    const mb = (rel.bytes / 1048576).toFixed(1).replace(/\.0$/, "");
+    const date = rel.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    body.append(
+      el("a", { class: "dl", href: rel.url, html: `${arrow}<span>Download ${app.name} ${rel.version}</span>` }),
+      el("p", { class: "facts", html:
+        `${os} · ${app.platform} · ${mb} MB · ${date}` +
+        (rel.notesURL ? ` · <a href="${rel.notesURL}">Release page</a>` : "") }),
+      notesList(rel.notes),
+    );
+    if (app.install) {
+      body.append(el("div", { class: "install" }, el("strong", {}, "Install"),
+        el("ol", {}, ...app.install.map(s => el("li", { html: s })))));
+    }
+  } else {
+    body.append(el("span", { class: "soon" }, "Coming soon"));
+  }
+  const section = el("section", { class: "app", id: app.id }, side, body);
+  section.style.setProperty("--accent", app.accent);
+  return section;
+}
+
+Promise.all(APPS.map(render)).then(sections => document.getElementById("apps").append(...sections));
+</script>
+</body>
+</html>
