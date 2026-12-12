@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Farbcode</title>
+    <link>https://github.com/farbhaus/releases</link>
+    <item>
+      <title>Farbcode 1.6.1</title>
+      <pubDate>Sat, 12 Dec 2026 01:05:21 +0000</pubDate>
+      <sparkle:version>116</sparkle:version>
+      <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbcode-v1.6.1</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<ul>
+<li>Farbcode now keeps itself up to date. On a Mac it checks once a day and installs a new version when you quit it, never during a stream; Farbcode › Check for Updates… checks straight away.</li>
+<li>On Linux the package adds Farbcode&#x27;s own repository, so `dnf upgrade` finds new versions, and a daily timer installs them while Farbcode isn&#x27;t running.</li>
+<li>Install this version by hand once; from then on it updates itself.</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbcode-v1.6.1/Farbcode-1.6.1-arm64.zip" type="application/octet-stream" sparkle:edSignature="U1LrKUtMv6HfQmhju/PTIsv3K6H5duDFpx0WAAFl9q4YSbyL7B42OVUlTl/9bg8c5zRA/3TE7/3aUWqN3JO2Ag==" length="28072844" />
+    </item>
+  </channel>
+</rss>
