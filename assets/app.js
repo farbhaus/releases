@@ -1,98 +1,92 @@
-// apps.farbhaus.pt: point each card's buttons at the newest release of its app.
+// apps.farbhaus.pt: fill in the newest version of each app, and point its buttons at the files.
 //
-// Releases live in github.com/farbhaus/releases, tagged <app>-v<version> (farbcode-v1.5.0), and
-// carry the app's files. A button's data-asset is the extension of the file it downloads. Until this
-// has run, or when GitHub can't be reached, the buttons open the release list, so the page always
-// works.
+// An element with data-app="<repo> <tag prefix>" shows one app, for example
+//   data-app="farbhaus/releases farbcode-v"     tags farbcode-v1.5.0 in the shared public repo
+//   data-app="farbhaus/FioTransfer v"           tags v2.3.3 in the app's own public repo
+// Inside it:
+//   data-file=".dmg"     a link to the release's file whose name ends like this
+//   data-os="mac"        (mac, windows, linux) the button to highlight for a visitor on that system
+//   data-version         gets the version number, data-facts the version, date and notes link
+// Until this has run, or when GitHub can't be reached, the buttons open the list of releases.
 
 "use strict";
 
-const REPO = "farbhaus/releases";
-const API = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
-const CACHE_KEY = "farbhaus-releases";
-const CACHE_MS = 5 * 60 * 1000;   // the API allows 60 unauthenticated calls an hour per address
+const CACHE_MS = 5 * 60 * 1000;   // GitHub allows 60 unauthenticated calls an hour per address
 
-async function releases() {
+async function releases(repo) {
+    const key = `releases:${repo}`;
     try {
-        const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+        const cached = JSON.parse(sessionStorage.getItem(key));
         if (cached && Date.now() - cached.at < CACHE_MS) return cached.list;
     } catch { /* storage unavailable or garbled: fetch */ }
 
-    const res = await fetch(API, { headers: { Accept: "application/vnd.github+json" } });
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`,
+        { headers: { Accept: "application/vnd.github+json" } });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
-    // Keep only what the page reads.
     const list = (await res.json())
         .filter(r => !r.draft && !r.prerelease)
         .map(r => ({
-            tag: r.tag_name,
-            url: r.html_url,
-            date: r.published_at,
-            assets: r.assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })),
+            tag: r.tag_name, url: r.html_url, date: r.published_at,
+            files: r.assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })),
         }));
-    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), list })); } catch { }
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), list })); } catch { /* not cached */ }
     return list;
 }
 
-// The newest release of one app, by version number (not by date: an older line can be patched later).
-function newest(list, app) {
-    const re = new RegExp(`^${app}-v(\\d+)\\.(\\d+)\\.(\\d+)$`);
+// By version number, not by date: an older line can be patched later.
+function newest(list, prefix) {
     let best = null;
     for (const r of list) {
-        const m = re.exec(r.tag);
-        if (!m) continue;
-        const v = m.slice(1).map(Number);
-        const newer = !best || (v[0] - best.v[0] || v[1] - best.v[1] || v[2] - best.v[2]) > 0;
-        if (newer) best = { ...r, v, version: v.join(".") };
+        if (!r.tag.startsWith(prefix)) continue;
+        const version = r.tag.slice(prefix.length);
+        if (!/^\d+\.\d+\.\d+$/.test(version)) continue;
+        const v = version.split(".").map(Number);
+        if (!best || (v[0] - best.v[0] || v[1] - best.v[1] || v[2] - best.v[2]) > 0) best = { ...r, v, version };
     }
     return best;
 }
 
-const size = bytes => `${Math.round(bytes / 1048576)} MB`;
-const day = iso => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-
-function fill(card, rel) {
-    for (const link of card.querySelectorAll("[data-asset]")) {
-        const asset = rel.assets.find(a => a.name.endsWith("." + link.dataset.asset));
-        if (asset) {
-            link.href = asset.url;
-            link.hidden = false;
-        } else {
-            link.href = rel.url;                     // the release page lists whatever it has
-        }
-    }
-    for (const span of card.querySelectorAll("[data-size]")) {
-        const asset = rel.assets.find(a => a.name.endsWith("." + span.dataset.size));
-        span.textContent = asset ? size(asset.size) : "";
-    }
-
-    const badge = card.querySelector("[data-version]");
-    badge.textContent = rel.version;
-    badge.hidden = false;
-
-    const released = card.querySelector("[data-released]");
-    released.replaceChildren(
-        `Released ${day(rel.date)} · `,
-        Object.assign(document.createElement("a"), { href: rel.url, textContent: "Release notes" }),
-    );
+function link(href, text) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = text;
+    return a;
 }
 
-function problem(text) {
-    const status = document.getElementById("status");
-    status.replaceChildren(
-        text + " The buttons open ",
-        Object.assign(document.createElement("a"), {
-            href: `https://github.com/${REPO}/releases`, textContent: "the list of releases",
-        }),
-        " instead.",
-    );
-    status.hidden = false;
+function fill(el, rel) {
+    for (const a of el.querySelectorAll("[data-file]")) {
+        const file = rel.files.find(f => f.name.endsWith(a.dataset.file));
+        a.href = file ? file.url : rel.url;
+        if (file) a.title = `${file.name}, ${Math.max(1, Math.round(file.size / 1e6))} MB`;
+    }
+    for (const span of el.querySelectorAll("[data-version]")) span.textContent = ` · ${rel.version}`;
+    const facts = el.querySelector("[data-facts]");
+    if (facts) {
+        const date = new Date(rel.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        facts.replaceChildren(`Version ${rel.version} · ${date} · `, link(rel.url, "Release notes"));
+    }
 }
 
-releases().then(list => {
-    const missing = [];
-    for (const card of document.querySelectorAll("[data-app]")) {
-        const rel = newest(list, card.dataset.app);
-        if (rel) fill(card, rel); else missing.push(card.querySelector("h2").textContent);
-    }
-    if (missing.length) problem(`No release of ${missing.join(" or ")} is published yet.`);
-}).catch(() => problem("Couldn't reach GitHub for the latest versions."));
+// Highlight the visitor's own system when the app has more than one.
+const os = /Windows/.test(navigator.userAgent) ? "windows"
+    : /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "linux" : "mac";
+for (const group of document.querySelectorAll(".actions")) {
+    const mine = group.querySelector(`[data-os="${os}"]`);
+    if (!mine) continue;
+    for (const b of group.querySelectorAll("[data-os]")) b.classList.toggle("brand", b === mine);
+}
+
+const wanted = new Map();          // one request per repository, however many apps it holds
+for (const el of document.querySelectorAll("[data-app]")) {
+    const [repo, prefix] = el.dataset.app.split(" ");
+    if (!wanted.has(repo)) wanted.set(repo, releases(repo));
+    wanted.get(repo).then(list => {
+        const rel = newest(list, prefix);
+        if (!rel) throw new Error(`no release ${prefix}*`);
+        fill(el, rel);
+    }).catch(() => {
+        const facts = el.querySelector("[data-facts]");
+        if (facts) facts.replaceChildren("Couldn't look up the latest version. The buttons open the ",
+            link(`https://github.com/${repo}/releases`, "list of releases"), ".");
+    });
+}

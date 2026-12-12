@@ -2,140 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="color-scheme" content="dark">
-<title>FARBHAUS Apps</title>
-<meta name="description" content="Download the latest Farbcode and Farbplay, the FARBHAUS apps for remote colour review with Farbstrom.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="apple-touch-icon" href="farbplay/icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/app.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Farbhaus Apps</title>
+<meta name="description" content="Apps for colour grading, remote review and media delivery: Farbcode, Farbplay, FioTransfer and Fargo.">
+<link rel="canonical" href="https://apps.farbhaus.pt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Farbhaus Apps">
+<meta property="og:title" content="Farbhaus Apps">
+<meta property="og:description" content="Apps for colour grading, remote review and media delivery: Farbcode, Farbplay, FioTransfer and Fargo.">
+<meta property="og:url" content="https://apps.farbhaus.pt/">
+<meta property="og:image" content="https://apps.farbhaus.pt/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/inter-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/theme.js"></script>
+<script src="/assets/app.js" defer></script>
 </head>
 <body>
 
-<header class="top">
-  <a class="wordmark" href="/">Farbhaus</a>
-  <nav><a href="https://docs.farbhaus.pt">Docs</a></nav>
+<header class="nav">
+  <a class="nav-title" href="/">Farbhaus Apps</a>
+  <div class="nav-end">
+    <nav class="nav-links" aria-label="Apps">
+      <a class="home" href="/" aria-current="page">Home</a>
+      <a href="/farbcode/">Farbcode</a>
+      <a href="/farbplay/">Farbplay</a>
+      <a href="/fiotransfer/">FioTransfer</a>
+      <a href="/fargo/">Fargo</a>
+    </nav>
+    <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </span></button>
+    <a class="github" href="https://github.com/farbhaus" aria-label="Farbhaus on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  </div>
 </header>
 
 <main>
-  <h1>Apps</h1>
-  <p class="lede">The latest Farbcode and Farbplay, for remote colour review with Farbstrom.</p>
-
-  <!--
-    Each card lists the newest release tagged <id>-v<version> in github.com/farbhaus/releases
-    (mirrored from the app's private repository by /opt/farbhaus/apps/mirror-releases.sh on the VPS).
-    data-asset is the file extension of the download a button gets. Without JavaScript, or if GitHub
-    can't be reached, every button opens the release list instead.
-  -->
-  <div class="apps">
-
-    <section class="card" id="farbcode" data-app="farbcode">
-      <div class="card-head">
-        <img src="farbcode/icon.png" alt="" width="56" height="56">
-        <div>
-          <h2>Farbcode</h2>
-          <p class="kind">Encoder · macOS and Linux</p>
-        </div>
-        <span class="badge" data-version hidden></span>
-      </div>
-
-      <p class="about">Sends the picture from your grading suite to a Farbstrom room. Farbcode captures
-        from a Blackmagic DeckLink, encodes HEVC up to 12-bit 4:4:4 and streams it over SRT in HDR,
-        with sub-second latency.</p>
-
-      <div class="downloads">
-        <div class="dl">
-          <a class="btn btn-primary" data-asset="dmg" href="https://github.com/farbhaus/releases/releases">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download for Mac
-          </a>
-          <p class="meta"><span>Apple Silicon · macOS 14 or later</span><span data-size="dmg"></span><a data-asset="zip" href="https://github.com/farbhaus/releases/releases" hidden>Also as .zip</a></p>
-        </div>
-        <div class="dl">
-          <a class="btn" data-asset="rpm" href="https://github.com/farbhaus/releases/releases">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download for Linux
-          </a>
-          <p class="meta"><span>Rocky / RHEL 9 · x86_64 · NVIDIA GPU</span><span data-size="rpm"></span></p>
-        </div>
-      </div>
-
-      <details>
-        <summary>Install</summary>
-        <h3>Mac</h3>
-        <ol>
-          <li>Open the <code>.dmg</code> and drag <strong>Farbcode</strong> onto <strong>Applications</strong>.</li>
-          <li>Open Farbcode from Applications. It is signed with a Developer ID and notarized by Apple.</li>
-        </ol>
-        <h3>Linux</h3>
-        <ol>
-          <li>Install the NVIDIA driver, 570 or newer.</li>
-          <li>Install the package. Farbcode puts everything it needs under <code>/opt/farbcode</code>:
-            <pre><code>sudo dnf install ./farbcode-*.el9.x86_64.rpm</code></pre></li>
-        </ol>
-        <h3>Updates</h3>
-        <p>Farbcode keeps itself up to date. On a Mac it checks once a day and installs a new version
-          when you quit it. On Linux the package adds Farbcode's repository, so <code>dnf upgrade</code>
-          finds new versions, and a daily timer installs them while Farbcode isn't running.</p>
-        <p class="note">DeckLink capture needs <strong>Blackmagic Desktop Video</strong> installed, on
-          either platform. Without it, Farbcode can only stream a file.</p>
-      </details>
-
-      <p class="released" data-released></p>
-    </section>
-
-    <section class="card" id="farbplay" data-app="farbplay">
-      <div class="card-head">
-        <img src="farbplay/icon.png" alt="" width="56" height="56">
-        <div>
-          <h2>Farbplay</h2>
-          <p class="kind">Viewer · macOS</p>
-        </div>
-        <span class="badge" data-version hidden></span>
-      </div>
-
-      <p class="about">Watch a remote grading session in true HDR on your Mac. Open the room link your
-        colourist sent you, enter your name, and the picture plays in HDR10 or HLG with sub-second
-        latency, accurate enough for Apple's Reference Mode. With a Blackmagic DeckLink or UltraStudio
-        connected, it can also feed a reference monitor over SDI or HDMI.</p>
-
-      <div class="downloads">
-        <div class="dl">
-          <a class="btn btn-primary" data-asset="zip" href="https://github.com/farbhaus/releases/releases">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download for Mac
-          </a>
-          <p class="meta"><span>Apple Silicon · macOS 14 or later</span><span data-size="zip"></span></p>
-        </div>
-      </div>
-
-      <details>
-        <summary>Install</summary>
-        <ol>
-          <li>Open the downloaded <code>.zip</code> if your browser didn't unzip it.</li>
-          <li>Drag <strong>Farbplay</strong> into your <strong>Applications</strong> folder.</li>
-          <li>Open it and paste the room link you were given.</li>
-        </ol>
-        <p class="note">Farbplay is free to install. It plays from licensed Farbstrom servers. Feeding a
-          reference monitor needs <strong>Blackmagic Desktop Video</strong> installed.</p>
-      </details>
-
-      <p class="released" data-released></p>
-    </section>
-
+  <div class="hero">
+    <h1><span class="name">Farbhaus</span> <span>Apps</span></h1>
+    <p class="tagline">Tools for grading, remote review and delivery.</p>
+    <div class="actions"><a class="button" href="https://docs.farbhaus.pt">Documentation</a></div>
   </div>
 
-  <p class="status" id="status" role="status" hidden></p>
+  <div class="cards">
+    <a class="card" id="farbcode" href="/farbcode/" data-app="farbhaus/releases farbcode-v">
+      <img src="/farbcode/icon.png" alt="" width="64" height="64">
+      <h2>Farbcode</h2>
+      <p class="details">Sends the picture from your grading suite to a Farbstrom room, in HDR and with sub-second latency.</p>
+      <p class="platforms">macOS, Linux<span data-version></span></p>
+      <p class="more">Download <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></p>
+    </a>
+    <a class="card" id="farbplay" href="/farbplay/" data-app="farbhaus/releases farbplay-v">
+      <img src="/farbplay/icon.png" alt="" width="64" height="64">
+      <h2>Farbplay</h2>
+      <p class="details">Plays a remote grading session in true HDR on your Mac, or on a reference monitor.</p>
+      <p class="platforms">macOS<span data-version></span></p>
+      <p class="more">Download <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></p>
+    </a>
+    <a class="card" id="fiotransfer" href="/fiotransfer/" data-app="farbhaus/FioTransfer v">
+      <img src="/fiotransfer/icon.png" alt="" width="64" height="64">
+      <h2>FioTransfer</h2>
+      <p class="details">Fast uploads to and downloads from Frame.io, watch folders and sync with Portal.</p>
+      <p class="platforms">macOS, Windows, Linux<span data-version></span></p>
+      <p class="more">Download <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></p>
+    </a>
+    <a class="card" id="fargo" href="/fargo/">
+      <img src="/fargo/icon.png" alt="" width="64" height="64">
+      <h2>Fargo</h2>
+      <p class="details">Sets up a new job in one step, on disk, in DaVinci Resolve, on Frame.io and in Portal.</p>
+      <p class="platforms">macOS <span class="badge">Coming soon</span></p>
+      <p class="more">See what it does <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></p>
+    </a>
+  </div>
 </main>
 
-<footer class="foot">
-  <span>© FARBHAUS · Mac builds are signed and notarized by Apple.</span>
-  <nav>
-    <a href="https://docs.farbhaus.pt/farbstrom/">Farbstrom docs</a>
-    <a href="https://github.com/farbhaus/releases/releases">All releases</a>
-  </nav>
+<footer class="footer">
+  <p>Guides for the apps are at <a href="https://docs.farbhaus.pt">docs.farbhaus.pt</a>.</p>
+  <p>© Farbhaus</p>
 </footer>
 
 </body>
