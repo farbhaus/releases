@@ -4,20 +4,18 @@
     <title>Farbplay</title>
     <link>https://github.com/farbhaus/releases</link>
     <item>
-      <title>Farbplay 0.5.1</title>
-      <pubDate>Sat, 12 Dec 2026 00:59:22 +0000</pubDate>
-      <sparkle:version>75</sparkle:version>
-      <sparkle:shortVersionString>0.5.1</sparkle:shortVersionString>
+      <title>Farbplay 0.5.2</title>
+      <pubDate>Sat, 12 Dec 2026 14:51:40 +0000</pubDate>
+      <sparkle:version>78</sparkle:version>
+      <sparkle:shortVersionString>0.5.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbplay-v0.5.1</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbplay-v0.5.2</sparkle:fullReleaseNotesLink>
       <description><![CDATA[
 <ul>
-<li>Farbplay now updates itself: it checks daily, downloads in the background and installs when you quit (Farbplay ▸ Check for Updates… to check now)</li>
-<li>Download page at apps.farbhaus.pt</li>
-<li>Third-party notices are included in the app and shown in Help</li>
+<li>Farbplay can now check a server&#x27;s licence through a backup server when the main licence server can&#x27;t be reached</li>
 </ul>
       ]]></description>
-      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbplay-v0.5.1/Farbplay-macos-arm64.zip" type="application/octet-stream" sparkle:edSignature="mR2aQjksv8ULUc9Xbkra78cmhLmuUFHPl3FI+uEoT9QVRz9ufy8a1wbtw0z34v/rjbZypSSWn5cQURUCUMEJAg==" length="2503263" />
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbplay-v0.5.2/Farbplay-macos-arm64.zip" type="application/octet-stream" sparkle:edSignature="ZUl+D9zwLwVEdXcrUDiMFbkpxvL9wrOGs6Db/IuQi7zm5/Q7B2F/Z1JkoF6PEBqCTs1dPtsdm3hcE92ERVX9Aw==" length="2504048" />
     </item>
   </channel>
 </rss>
