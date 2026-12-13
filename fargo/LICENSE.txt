@@ -1,0 +1,28 @@
+Fargo
+Copyright © 2026 Farbhaus. All rights reserved.
+
+Fargo is proprietary software of Farbhaus. Its source code is not public.
+
+Free to use
+Farbhaus grants you a free, non-exclusive, non-transferable licence to download, install and use
+Fargo, for personal or commercial work, on as many Macs as you like.
+
+What you may not do
+- Sell, rent, lease or sublicense Fargo, or offer copies of it for download elsewhere. To share it,
+  point people to https://apps.farbhaus.pt/fargo/.
+- Modify Fargo, or decompile, disassemble or reverse-engineer it, except where the law allows this
+  despite this licence.
+- Remove or change this notice or any other copyright notice in Fargo.
+
+No warranty
+Fargo is provided "as is", without warranty of any kind, express or implied, including fitness for
+a particular purpose. To the extent the law allows, Farbhaus is not liable for any loss or damage
+that comes from using Fargo, including lost, changed or misplaced projects, files or links.
+
+Changes
+Farbhaus may offer later versions under different terms. A version you have already downloaded
+stays under the licence it came with.
+
+Third-party components
+Fargo includes open-source components under their own licences: see THIRD_PARTY_NOTICES.md, which
+ships inside the app with this file.

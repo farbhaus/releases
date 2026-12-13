@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Fargo · Farbhaus Apps</title>
-<meta name="description" content="Set up a new job in one step: folders on disk, a DaVinci Resolve project, a Frame.io project and a client upload link. Coming soon for macOS.">
+<meta name="description" content="Set up a new job in one step: folders on disk, a DaVinci Resolve project, a Frame.io project and a client upload link. Free for macOS.">
 <link rel="canonical" href="https://apps.farbhaus.pt/fargo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Farbhaus Apps">
 <meta property="og:title" content="Fargo · Farbhaus Apps">
-<meta property="og:description" content="Set up a new job in one step: folders on disk, a DaVinci Resolve project, a Frame.io project and a client upload link. Coming soon for macOS.">
+<meta property="og:description" content="Set up a new job in one step: folders on disk, a DaVinci Resolve project, a Frame.io project and a client upload link. Free for macOS.">
 <meta property="og:url" content="https://apps.farbhaus.pt/fargo/">
 <meta property="og:image" content="https://apps.farbhaus.pt/fargo/og.png">
 <meta property="og:image:width" content="1200">
@@ -43,20 +43,17 @@
 </header>
 
 <main>
-  <!--
-    Fargo has no public build yet. When it does, make this page like farbplay/index.html: wrap it in
-    <div data-app="farbhaus/releases fargo-v"> (or the repository and tag prefix it is released under),
-    add the download button, and do the same to its card on the home page.
-  -->
+<div data-app="farbhaus/releases fargo-v">
   <div class="hero with-icon">
     <img class="hero-icon" src="/fargo/icon.png" alt="" width="256" height="256">
     <div>
       <h1><span class="name">Fargo</span> <span>Job setup</span></h1>
       <p class="tagline">Sets up a new job in one step, on disk, in DaVinci Resolve, on Frame.io and in Portal.</p>
       <div class="actions">
+        <a class="button brand" data-file=".dmg" href="https://github.com/farbhaus/releases/releases">Download for Mac</a>
         <a class="button" href="https://docs.farbhaus.pt/fargo/">Read the docs</a>
       </div>
-      <p class="facts"><span class="badge">Coming soon</span> for macOS</p>
+      <p class="facts" data-facts>For macOS</p>
     </div>
   </div>
 
@@ -73,7 +70,25 @@
     </ul>
     <p>Each of these is optional, and all of them get the same name. Fargo only ever creates: it can't
       rename, change or delete a project.</p>
+    <p>Fargo is free to use, for commercial work too. It isn't open source: see the
+      <a href="/fargo/LICENSE.txt">licence</a>.</p>
+
+    <h2 id="requirements">Requirements</h2>
+    <ul>
+      <li>A Mac with Apple silicon or Intel, macOS 13 or later.</li>
+      <li>For Resolve projects, DaVinci Resolve with a project database Fargo can reach.</li>
+    </ul>
+
+    <h2 id="install">Install</h2>
+    <ol>
+      <li>Open the downloaded <code>.dmg</code>.</li>
+      <li>Drag Fargo into your Applications folder. It is signed with a Developer ID and notarized by
+        Apple, so it opens normally.</li>
+      <li>To connect your Resolve databases and sign in to Frame.io, follow the
+        <a href="https://docs.farbhaus.pt/fargo/">guide</a>.</li>
+    </ol>
   </div>
+</div>
 </main>
 
 <footer class="footer">

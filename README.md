@@ -3,8 +3,8 @@
 **Download the apps at [apps.farbhaus.pt](https://apps.farbhaus.pt).**
 
 This repository only holds the release builds and the download pages; the source code isn't public.
-Each app's builds are the releases tagged `<app>-v<version>` (`farbcode-v1.5.0`, `farbplay-v0.5.0`),
-published by the app's own release workflow. FioTransfer is released from
+Each app's builds are the releases tagged `<app>-v<version>` (`farbcode-v1.5.0`, `farbplay-v0.5.0`,
+`fargo-v0.4.0`), published by the app's own release workflow. FioTransfer is released from
 [its own repository](https://github.com/farbhaus/FioTransfer).
 
 The site is plain HTML, served from `main` by GitHub Pages: `index.html` is the overview and
