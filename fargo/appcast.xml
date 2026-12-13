@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Fargo</title>
+    <link>https://apps.farbhaus.pt/fargo/</link>
+    <item>
+      <title>Fargo 0.4.2</title>
+      <pubDate>Sun, 13 Dec 2026 17:50:26 +0000</pubDate>
+      <sparkle:version>0.4.2</sparkle:version>
+      <sparkle:shortVersionString>0.4.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/fargo-v0.4.2</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[
+<p>What&#x27;s new</p>
+<p>Fargo now updates itself.</p>
+<ul>
+<li>When a new version is out, Fargo says so at the bottom of the sidebar. Update and Restart, in Settings → Updates, installs it and opens Fargo again. Check for Updates looks right away.</li>
+<li>Fargo looks for updates when it opens and every six hours after that.</li>
+<li>An update waits while a job is being set up, and unsaved template changes come back after the restart.</li>
+<li>Every update is signed by FARBHAUS and checked by macOS before it&#x27;s installed.</li>
+</ul>
+<p>Install this version by hand once. From the next one on, Fargo updates itself.</p>
+      ]]></description>
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/fargo-v0.4.2/Fargo-0.4.2-macOS.zip" type="application/octet-stream" sparkle:edSignature="w2i5wzybYgYW37COEg3SvcxGhPJOyHhp23dPFvZ5BILHlwRRkqcvNG/Dryda6mHnZhkRt1fyqH6KwLp/O7hSCQ==" length="33193840" />
+    </item>
+  </channel>
+</rss>
