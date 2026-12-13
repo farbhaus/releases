@@ -188,6 +188,17 @@ code { font-family: var(--ff-mono); font-size: 0.875em; }
 .doc :not(pre) > code { padding: 3px 6px; border-radius: 4px; background: var(--soft); color: var(--link); }
 .doc pre { margin: 16px 0; padding: 20px 24px; border-radius: 8px; background: var(--bg-alt); color: var(--text-2); line-height: 24px; overflow-x: auto; }
 
+/* A highlighted note, like the docs' ::: info / ::: tip blocks. */
+.doc .note {
+    margin: 0 0 32px; padding: 16px 16px 8px;
+    border: 1px solid transparent; border-radius: 8px;
+    background: rgba(255, 189, 46, 0.14);
+    font-size: 14px; line-height: 24px;
+}
+.doc .note p { margin: 8px 0; line-height: 24px; }
+.doc .note .title { margin: 0; font-weight: 600; }
+.card .needs { padding-top: 4px; }
+
 /* ---- Footer ---- */
 .footer {
     padding: 32px 24px; border-top: 1px solid var(--gutter);

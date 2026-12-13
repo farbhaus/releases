@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Farbplay · Farbhaus Apps</title>
-<meta name="description" content="Watch a remote grading session in true HDR on your Mac. Open the room link your colourist sent you and the picture plays.">
+<meta name="description" content="Watch a remote grading session in true HDR on your Mac. Open the room link your colourist sent you and the picture plays. Works with licensed Farbstrom servers only.">
 <link rel="canonical" href="https://apps.farbhaus.pt/farbplay/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Farbhaus Apps">
 <meta property="og:title" content="Farbplay · Farbhaus Apps">
-<meta property="og:description" content="Watch a remote grading session in true HDR on your Mac. Open the room link your colourist sent you and the picture plays.">
+<meta property="og:description" content="Watch a remote grading session in true HDR on your Mac. Open the room link your colourist sent you and the picture plays. Works with licensed Farbstrom servers only.">
 <meta property="og:url" content="https://apps.farbhaus.pt/farbplay/">
 <meta property="og:image" content="https://apps.farbhaus.pt/farbplay/og.png">
 <meta property="og:image:width" content="1200">
@@ -57,14 +57,21 @@
   </div>
 
   <div class="doc">
+    <div class="note">
+      <p class="title">Works only with Farbstrom, with a licence</p>
+      <p>Farbplay plays only rooms on a <a href="https://docs.farbhaus.pt/farbstrom/">Farbstrom</a> server
+        whose domain is licensed for Farbplay. Any other server is refused. The licence belongs to whoever
+        runs the server, usually your colourist: as a viewer, you install Farbplay for free and need
+        nothing else.</p>
+    </div>
+
     <p>Open the room link your colourist sent you, enter your name, and the picture plays in HDR10 or HLG
       with sub-second latency, accurate enough for Apple's Reference Mode. With a Blackmagic DeckLink or
       UltraStudio connected, Farbplay can also feed a reference monitor over SDI or HDMI.</p>
-    <p>Farbplay is free to install. It plays from licensed
-      <a href="https://docs.farbhaus.pt/farbstrom/">Farbstrom</a> servers.</p>
 
     <h2 id="requirements">Requirements</h2>
     <ul>
+      <li>A room link on a Farbstrom server licensed for Farbplay.</li>
       <li>A Mac with Apple silicon (M1 or later), macOS 14 or later.</li>
       <li>To feed a reference monitor, Blackmagic Desktop Video installed.</li>
     </ul>
