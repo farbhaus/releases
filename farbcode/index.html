@@ -91,9 +91,15 @@
     <pre><code>sudo dnf install ./farbcode-*.el9.x86_64.rpm</code></pre>
 
     <h2 id="updates">Updates</h2>
-    <p>Farbcode keeps itself up to date. On a Mac it checks once a day and installs a new version when you
-      quit it. On Linux the package adds Farbcode's repository, so <code>dnf upgrade</code> finds new
-      versions, and a daily timer installs them while Farbcode isn't running.</p>
+    <p>On a Mac, Farbcode checks for a new version once a day, but never during a live session. When there
+      is one, it asks before installing: <strong>Install Update</strong>, <strong>Remind Me Later</strong> or
+      <strong>Skip This Version</strong>. Farbcode › Check for Updates… checks straight away.</p>
+    <p>On Linux the package adds Farbcode's repository, so Farbcode updates with the rest of the system
+      when you run <code>sudo dnf upgrade</code>. To stay on the version you have, add
+      <code>exclude=farbcode</code> to <code>/etc/yum.repos.d/farbcode.repo</code>. On a machine nobody
+      updates by hand, an administrator can turn on a daily upgrade that waits until Farbcode isn't
+      running:</p>
+    <pre><code>sudo systemctl enable --now farbcode-update.timer</code></pre>
   </div>
 </div>
 </main>
