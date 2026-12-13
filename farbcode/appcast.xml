@@ -4,20 +4,20 @@
     <title>Farbcode</title>
     <link>https://github.com/farbhaus/releases</link>
     <item>
-      <title>Farbcode 1.6.2</title>
-      <pubDate>Sat, 12 Dec 2026 15:05:30 +0000</pubDate>
-      <sparkle:version>119</sparkle:version>
-      <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+      <title>Farbcode 1.6.3</title>
+      <pubDate>Sun, 13 Dec 2026 12:06:08 +0000</pubDate>
+      <sparkle:version>130</sparkle:version>
+      <sparkle:shortVersionString>1.6.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbcode-v1.6.2</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbcode-v1.6.3</sparkle:fullReleaseNotesLink>
       <description><![CDATA[
 <ul>
-<li>Farbcode can now check a destination&#x27;s licence through a backup server when the main licence server can&#x27;t be reached</li>
-<li>Clearer message when the licence server&#x27;s answer is out of date</li>
-<li>The Mac app now includes the notices and licence texts of the third-party software it uses</li>
+<li>Updates on the Mac now ask before installing, and can be skipped</li>
+<li>On Linux, Farbcode now updates with the rest of the system; the daily automatic upgrade is off unless an administrator turns it on</li>
+<li>The Linux package&#x27;s third-party notices now list only the software it includes</li>
 </ul>
       ]]></description>
-      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbcode-v1.6.2/Farbcode-1.6.2-arm64.zip" type="application/octet-stream" sparkle:edSignature="2fR9zttGHBwnsLTyyV6bHbY74/Z0n86enput1w6A+eVLYjdTid5FwzsjxHavY7cY3aOIRF+7asodzXq0p07sAQ==" length="28159462" />
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbcode-v1.6.3/Farbcode-1.6.3-arm64.zip" type="application/octet-stream" sparkle:edSignature="KUXeFPQ4Biui1Fm6c+RJJUMCCBUYzwEQTsyjX4kIXKZ1EovzNRu1piIhWEpHocPQ8t5UJ5iIk92N7iN54HGvAQ==" length="28447515" />
     </item>
   </channel>
 </rss>
