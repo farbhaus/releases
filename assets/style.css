@@ -140,6 +140,13 @@ main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px 
 .button.brand { background: var(--brand); color: var(--on-brand); }
 .button.brand:hover { background: var(--brand-hover); }
 
+/* Apple's "Download on the App Store" badge, unmodified: black in light mode, white in dark.
+   40px tall, like the buttons, which is also Apple's minimum. */
+.app-store { display: inline-flex; border-radius: 7px; }
+.app-store img { height: 40px; width: auto; }
+.app-store .on-dark, .dark .app-store .on-light { display: none; }
+.dark .app-store .on-dark { display: block; }
+
 .badge {
     display: inline-block; padding: 0 10px; border-radius: 12px;
     font-size: 12px; line-height: 22px; font-weight: 500;

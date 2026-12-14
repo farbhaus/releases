@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Farbplay · Farbhaus Apps</title>
-<meta name="description" content="Watch a remote grading session in true HDR on your Mac. Open the room link your colourist sent you and the picture plays. Works with licensed Farbstrom servers only.">
+<meta name="description" content="Watch a remote grading session in true HDR on your Mac, iPhone or iPad. Open the room link your colourist sent you and the picture plays. Works with licensed Farbstrom servers only.">
 <link rel="canonical" href="https://apps.farbhaus.pt/farbplay/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Farbhaus Apps">
 <meta property="og:title" content="Farbplay · Farbhaus Apps">
-<meta property="og:description" content="Watch a remote grading session in true HDR on your Mac. Open the room link your colourist sent you and the picture plays. Works with licensed Farbstrom servers only.">
+<meta property="og:description" content="Watch a remote grading session in true HDR on your Mac, iPhone or iPad. Open the room link your colourist sent you and the picture plays. Works with licensed Farbstrom servers only.">
 <meta property="og:url" content="https://apps.farbhaus.pt/farbplay/">
 <meta property="og:image" content="https://apps.farbhaus.pt/farbplay/og.png">
 <meta property="og:image:width" content="1200">
@@ -48,9 +48,10 @@
     <img class="hero-icon" src="/farbplay/icon.png" alt="" width="256" height="256">
     <div>
       <h1><span class="name">Farbplay</span> <span>HDR viewer</span></h1>
-      <p class="tagline">Watch a remote grading session in true HDR on your Mac.</p>
+      <p class="tagline">Watch a remote grading session in true HDR on your Mac, iPhone or iPad.</p>
       <div class="actions">
         <a class="button brand" data-file=".zip" href="https://github.com/farbhaus/releases/releases">Download for Mac</a>
+        <a class="app-store" href="https://apps.apple.com/us/app/farbplay/id6845037569"><img class="on-light" src="/assets/app-store-black.svg" alt="Download on the App Store" width="120" height="40"><img class="on-dark" src="/assets/app-store-white.svg" alt="Download on the App Store" width="120" height="40"></a>
       </div>
       <p class="facts" data-facts>For macOS</p>
     </div>
@@ -67,17 +68,23 @@
     </div>
 
     <p>Open the room link your colourist sent you, enter your name, and the picture plays in HDR10 or HLG
-      with sub-second latency, accurate enough for Apple's Reference Mode. With a Blackmagic DeckLink or
-      UltraStudio connected, Farbplay can also feed a reference monitor over SDI or HDMI.</p>
+      with sub-second latency, accurate enough for Apple's Reference Mode on a Mac or an iPad Pro. On a Mac
+      with a Blackmagic DeckLink or UltraStudio connected, Farbplay can also feed a reference monitor over
+      SDI or HDMI.</p>
 
     <h2 id="requirements">Requirements</h2>
     <ul>
       <li>A room link on a Farbstrom server licensed for Farbplay.</li>
-      <li>A Mac with Apple silicon (M1 or later), macOS 14 or later.</li>
-      <li>To feed a reference monitor, Blackmagic Desktop Video installed.</li>
+      <li>A Mac with Apple silicon (M1 or later) and macOS 14 or later, or an iPhone or iPad with iOS or
+        iPadOS 17 or later.</li>
+      <li>To feed a reference monitor from a Mac, Blackmagic Desktop Video installed.</li>
     </ul>
 
     <h2 id="install">Install</h2>
+    <p>On iPhone and iPad, get Farbplay free from the
+      <a href="https://apps.apple.com/us/app/farbplay/id6845037569">App Store</a>, open it and paste the room
+      link you were given. It plays in landscape.</p>
+    <p>On a Mac:</p>
     <ol>
       <li>Open the downloaded <code>.zip</code> if your browser didn't unzip it.</li>
       <li>Drag Farbplay into your Applications folder. It is signed with a Developer ID and notarized by
@@ -86,7 +93,8 @@
     </ol>
 
     <h2 id="updates">Updates</h2>
-    <p>Farbplay checks for a new version once a day, but never while a stream is playing. When there is one,
+    <p>On iPhone and iPad, the App Store keeps Farbplay up to date.</p>
+    <p>On a Mac, Farbplay checks for a new version once a day, but never while a stream is playing. When there is one,
       it shows what's new and asks before installing: <strong>Install Update</strong>, <strong>Remind Me
       Later</strong> or <strong>Skip This Version</strong>. <strong>Farbplay → Check for Updates…</strong> checks straight
       away.</p>
