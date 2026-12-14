@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      redeploy:
+        description: Redeploy once before checking
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - run: .github/check-site.sh
+      - uses: actions/checkout@v5
+      - run: .github/check-site.sh ${{ inputs.redeploy && '--redeploy' || '' }}
         env:
           GH_TOKEN: ${{ github.token }}

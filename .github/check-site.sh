@@ -5,6 +5,7 @@
 #
 #   .github/check-site.sh           wait for the deploy, check, redeploy up to twice
 #   .github/check-site.sh --check   only check, once (needs no token)
+#   .github/check-site.sh --redeploy  redeploy once first, then as above
 set -uo pipefail
 
 SITE=https://apps.farbhaus.pt
@@ -63,7 +64,8 @@ fi
 
 echo "Waiting for Pages to deploy $SHA"
 wait_for_build || exit 1
-for attempt in 0 1 2; do
+first=0; [ "${1:-}" = --redeploy ] && first=1
+for attempt in $(seq $first 2); do
   if [ $attempt -gt 0 ]; then
     before=$(build .created_at)
     echo "Asking Pages to redeploy ($attempt of 2)"
