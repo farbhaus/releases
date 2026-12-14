@@ -1,0 +1,28 @@
+# Makes sure apps.farbhaus.pt serves what's on main, redeploying if it doesn't.
+# See .github/check-site.sh. A failed run means the site is still wrong: GitHub emails about it.
+name: Check the site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: check-site
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/check-site.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

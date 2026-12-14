@@ -16,3 +16,7 @@ Each `og.png` is the picture shown when that page's link is shared.
 `farbcode/` also holds what installed copies of Farbcode check for updates: `appcast.xml` (the Mac's
 Sparkle feed), `el9/` (the dnf repository; its packages are this repo's release files) and
 `RPM-GPG-KEY-farbcode`, the key every package is signed with. Farbcode's release workflow writes them.
+
+After every push, and once an hour, the "Check the site" workflow makes sure apps.farbhaus.pt serves every
+file exactly as it is on `main`, and asks Pages to redeploy if it doesn't (`.github/check-site.sh`; run it
+with `--check` to look by hand). A failed run means the site is still wrong after two redeploys.
