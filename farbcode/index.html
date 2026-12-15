@@ -58,6 +58,7 @@
   </div>
 
   <div class="doc">
+    <img class="shot" src="/farbcode/live.webp" width="1600" height="1000" alt="Farbcode streaming from a DeckLink card, with the picture above its Source, Signal, Output and Controls panels">
     <div class="note">
       <p class="title">Works only with Farbstrom, with a licence</p>
       <p>Farbcode streams only to a <a href="https://docs.farbhaus.pt/farbstrom/">Farbstrom</a> server
@@ -66,8 +67,8 @@
       <p>For a licence, write to <a href="mailto:support@farbhaus.pt?subject=Farbcode%2FFarbplay%20License%20Inquiry">support@farbhaus.pt</a>.</p>
     </div>
 
-    <p>Farbcode captures from a Blackmagic DeckLink, encodes HEVC up to 12-bit 4:4:4 and streams it over
-      SRT to your <a href="https://docs.farbhaus.pt/farbstrom/">Farbstrom</a> room, where your clients
+    <p>Farbcode captures from a Blackmagic DeckLink, encodes 10-bit HEVC, up to 4:2:2 on a Mac and 4:4:4 on
+      Linux, and streams it over SRT to your <a href="https://docs.farbhaus.pt/farbstrom/">Farbstrom</a> room, where your clients
       watch it in HDR. They can watch in the browser, or in <a href="/farbplay/">Farbplay</a> for
       reference-grade playback.</p>
 
@@ -78,7 +79,7 @@
       <li><strong>Linux:</strong> Rocky or RHEL 9 on x86_64, with an NVIDIA GPU and its driver, 570 or
         newer.</li>
       <li><strong>DeckLink capture</strong> needs Blackmagic Desktop Video installed, on either platform.
-        Without it, Farbcode can only stream a file.</li>
+        Without it, Farbcode can still stream a screen, an NDI® source or a file.</li>
     </ul>
 
     <h2 id="install">Install</h2>
