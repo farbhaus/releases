@@ -4,20 +4,23 @@
     <title>Farbcode</title>
     <link>https://github.com/farbhaus/releases</link>
     <item>
-      <title>Farbcode 1.6.3</title>
-      <pubDate>Sun, 13 Dec 2026 12:06:08 +0000</pubDate>
-      <sparkle:version>130</sparkle:version>
-      <sparkle:shortVersionString>1.6.3</sparkle:shortVersionString>
+      <title>Farbcode 1.7.0</title>
+      <pubDate>Sat, 19 Dec 2026 16:41:09 +0000</pubDate>
+      <sparkle:version>131</sparkle:version>
+      <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbcode-v1.6.3</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbcode-v1.7.0</sparkle:fullReleaseNotesLink>
       <description><![CDATA[
 <ul>
-<li>Updates on the Mac now ask before installing, and can be skipped</li>
-<li>On Linux, Farbcode now updates with the rest of the system; the daily automatic upgrade is off unless an administrator turns it on</li>
-<li>The Linux package&#x27;s third-party notices now list only the software it includes</li>
+<li>Farbcode opens with the last destination you used, whether you typed it or it came from a profile</li>
+<li>New default settings: DeckLink as the source, H.265 4:2:2 10-bit at a constant 8 Mb/s, a keyframe every second, Real time and Spatial AQ on. Your saved profiles keep their values</li>
+<li>The H.264 fallback is now on by default at 4 Mb/s, and its settings are on the Encoder page. It is a second encode: turn it off if your computer can&#x27;t keep up, for example at 4K50 or 4K60</li>
+<li>DeckLink picks the connector that has a signal, then the one you last used on that card, then SDI</li>
+<li>There is no default destination any more: Farbcode shows None set until you enter one</li>
+<li>Settings pages open at the top, the window no longer opens too small to read, and text that is cut off shows in full when you point at it</li>
 </ul>
       ]]></description>
-      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbcode-v1.6.3/Farbcode-1.6.3-arm64.zip" type="application/octet-stream" sparkle:edSignature="KUXeFPQ4Biui1Fm6c+RJJUMCCBUYzwEQTsyjX4kIXKZ1EovzNRu1piIhWEpHocPQ8t5UJ5iIk92N7iN54HGvAQ==" length="28447515" />
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbcode-v1.7.0/Farbcode-1.7.0-arm64.zip" type="application/octet-stream" sparkle:edSignature="8OXSM8/qKj+tvaw+0UJaZfiARd0T6uREQH8cV1V+ZF83qXhx92fhRjDKBSUHrjfonEDESc6eiXfnIeRQXD/tCg==" length="28467334" />
     </item>
   </channel>
 </rss>
