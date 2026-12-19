@@ -4,24 +4,45 @@
     <title>Fargo</title>
     <link>https://apps.farbhaus.pt/fargo/</link>
     <item>
-      <title>Fargo 0.4.2</title>
-      <pubDate>Sun, 13 Dec 2026 17:50:26 +0000</pubDate>
-      <sparkle:version>0.4.2</sparkle:version>
-      <sparkle:shortVersionString>0.4.2</sparkle:shortVersionString>
+      <title>Fargo 0.5.0</title>
+      <pubDate>Sat, 19 Dec 2026 10:26:04 +0000</pubDate>
+      <sparkle:version>0.5.0</sparkle:version>
+      <sparkle:shortVersionString>0.5.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/fargo-v0.4.2</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/fargo-v0.5.0</sparkle:fullReleaseNotesLink>
       <description><![CDATA[
 <p>What&#x27;s new</p>
-<p>Fargo now updates itself.</p>
+<p>Fargo stays in the menu bar with your links, and sets jobs up automatically only if you want it to.</p>
+<p>Automatic setup is off after this update. If you use it, turn on Set up new jobs automatically in Settings → Menu bar, on one Mac only.</p>
+<p>Menu bar</p>
 <ul>
-<li>When a new version is out, Fargo says so at the bottom of the sidebar. Update and Restart, in Settings → Updates, installs it and opens Fargo again. Check for Updates looks right away.</li>
-<li>Fargo looks for updates when it opens and every six hours after that.</li>
-<li>An update waits while a job is being set up, and unsaved template changes come back after the restart.</li>
-<li>Every update is signed by FARBHAUS and checked by macOS before it&#x27;s installed.</li>
+<li>Keep Fargo running in the background keeps the links of your latest jobs in the menu bar, also after you quit Fargo.</li>
+<li>Set up new jobs automatically is now a choice of its own. With it on, create a project in Finder, Resolve or Frame.io and Fargo creates the rest. With it off, what you make outside Fargo is left alone.</li>
+<li>Each job gets says what automatic setup makes: a folder, a Resolve project, Frame.io and Portal links.</li>
 </ul>
-<p>Install this version by hand once. From the next one on, Fargo updates itself.</p>
+<p>New Project and Jobs</p>
+<ul>
+<li>When a name is already taken, Use Existing keeps what&#x27;s there and makes only the rest.</li>
+<li>Add Missing, on the Jobs page, makes a part later or links one that exists under another name.</li>
+<li>Portal links have their own tick box in New Project, and their own status on the Jobs page.</li>
+<li>The date can be set whenever the name format uses a year, month or day.</li>
+</ul>
+<p>Find Job and Databases</p>
+<ul>
+<li>Find Job shows the folders you keep projects in inside Resolve.</li>
+<li>Click a column header to sort, as in Finder, and again to reverse the order.</li>
+</ul>
+<p>Portal</p>
+<ul>
+<li>Choose what new links start with: page title and subtitle, when they expire, and whether clients give their name and email.</li>
+<li>Fargo notices when Portal has signed you out before it makes anything, and Settings asks you to sign in again.</li>
+</ul>
+<p>Security</p>
+<ul>
+<li>Connections use a post-quantum key exchange with every server that supports it.</li>
+</ul>
       ]]></description>
-      <enclosure url="https://github.com/farbhaus/releases/releases/download/fargo-v0.4.2/Fargo-0.4.2-macOS.zip" type="application/octet-stream" sparkle:edSignature="w2i5wzybYgYW37COEg3SvcxGhPJOyHhp23dPFvZ5BILHlwRRkqcvNG/Dryda6mHnZhkRt1fyqH6KwLp/O7hSCQ==" length="33193840" />
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/fargo-v0.5.0/Fargo-0.5.0-macOS.zip" type="application/octet-stream" sparkle:edSignature="mjKotk7MBsMPX11EMNTzUOAIVeXyRtk5OiZFJmkfFWNH0SN5yKc7vJVNZSFNSQuG1RVl5IU4cZu/TAhAfSnmDQ==" length="36394719" />
     </item>
   </channel>
 </rss>
