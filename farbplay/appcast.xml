@@ -4,19 +4,18 @@
     <title>Farbplay</title>
     <link>https://github.com/farbhaus/releases</link>
     <item>
-      <title>Farbplay 0.5.4</title>
-      <pubDate>Wed, 16 Dec 2026 17:55:05 +0000</pubDate>
-      <sparkle:version>95</sparkle:version>
-      <sparkle:shortVersionString>0.5.4</sparkle:shortVersionString>
+      <title>Farbplay 0.5.5</title>
+      <pubDate>Sat, 19 Dec 2026 16:36:47 +0000</pubDate>
+      <sparkle:version>96</sparkle:version>
+      <sparkle:shortVersionString>0.5.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbplay-v0.5.4</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/farbhaus/releases/releases/tag/farbplay-v0.5.5</sparkle:fullReleaseNotesLink>
       <description><![CDATA[
 <ul>
-<li>The picture is now hidden from screenshots and screen recordings</li>
-<li>Fixed: after the Mac slept, the stream could take over a minute to come back</li>
+<li>While a stream is offline, Farbplay now just says Reconnecting…; it no longer shows an attempt number that never changed</li>
 </ul>
       ]]></description>
-      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbplay-v0.5.4/Farbplay-macos-arm64.zip" type="application/octet-stream" sparkle:edSignature="yqpTBmPxW6LIqYAbJ9aJW02gbv6vABTm4p3Qn3qStFSD4Ki40d+SG5lihgoN8VpBCi2PVKTjuFrUvyCXQX6fBg==" length="2595822" />
+      <enclosure url="https://github.com/farbhaus/releases/releases/download/farbplay-v0.5.5/Farbplay-macos-arm64.zip" type="application/octet-stream" sparkle:edSignature="H55Wqy8qk7D8zzphr7+XEa0xwJE2e5CazZqRoKJAz5vFAiz39fwmIHEFAekNw6vM1GH833i867MMy24nuI+IDA==" length="2596325" />
     </item>
   </channel>
 </rss>
